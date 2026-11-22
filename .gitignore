@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+# hardhat
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+coverage/
+# node runtime state
+node/.state/
+*.log
+.DS_Store
