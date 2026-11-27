@@ -1,0 +1,46 @@
+{
+  "name": "oraqle-node",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Oraqle off-chain network: ML-DSA-87 reporters, transmitter, scripts.",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "oraqle": "./src/cli.ts"
+  },
+  "scripts": {
+    "accounts": "tsx src/cli.ts accounts",
+    "reporter": "tsx src/cli.ts reporter",
+    "transmitter": "tsx src/cli.ts transmitter",
+    "up": "tsx src/cli.ts up",
+    "prices": "tsx src/cli.ts prices",
+    "setup": "tsx scripts/setup-accounts.ts",
+    "window": "tsx scripts/open-window.ts",
+    "gov": "tsx scripts/gov.ts",
+    "attack": "tsx scripts/attack.ts",
+    "status": "tsx scripts/status.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "probe": "tsx scripts/probe.ts",
+    "test:local": "ORAQLE_HH_RPC=${ORAQLE_HH_RPC:-http://127.0.0.1:8645} vitest run test/contract-crosscheck.test.ts test/e2e-local.test.ts"
+  },
+  "dependencies": {
+    "@cosmjs/proto-signing": "^0.39.0",
+    "@cosmjs/stargate": "^0.39.0",
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/sdk": "0.14.0",
+    "cosmjs-types": "^0.11.0",
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.0"
+  }
+}
