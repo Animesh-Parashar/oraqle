@@ -21,6 +21,7 @@
     "window": "tsx scripts/open-window.ts",
     "gov": "tsx scripts/gov.ts",
     "attack": "tsx scripts/attack.ts",
+    "fund-feth": "tsx scripts/fund-feth.ts",
     "status": "tsx scripts/status.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

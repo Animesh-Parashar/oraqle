@@ -5,11 +5,13 @@
 import { StargateClient } from "@cosmjs/stargate";
 import {
   EthNativeSigner, buildRegisterPqcKeyMsg, closeEvmWindowMsg, fetchEvmWindow, fetchPqcStatus, clearPqcStatusCache,
-  openEvmWindowMsg, signProofOfPossession, isRegisteredPqcKey,
+  openEvmWindowMsg, signProofOfPossession, isRegisteredPqcKey, qorechainRegistry,
   type EvmWindow, type PqcStatus, type UnifiedAccount, type FetchLike,
 } from "@qorechain/sdk";
 import type { EncodeObject } from "@cosmjs/proto-signing";
 import { MsgSend } from "cosmjs-types/cosmos/bank/v1beta1/tx";
+import { BinaryWriter } from "cosmjs-types/binary";
+import { Coin } from "cosmjs-types/cosmos/base/v1beta1/coin";
 import { COSMOS_CHAIN_ID, REST, REST_FALLBACK, REST_FALLBACK_COOKIE, RPC, nativeFee } from "./config.js";
 
 const REST_TIMEOUT_MS = Number(process.env.ORAQLE_REST_TIMEOUT_MS ?? 8000);
@@ -113,6 +115,34 @@ export function windowMsg(acc: UnifiedAccount, w: WindowSpec): EncodeObject {
 
 export { closeEvmWindowMsg };
 
+// ---- ERC-20 module (cosmos/evm erc20 v1): bank coin <-> ERC-20 conversion ----------------------
+// The SDK registry has no erc20 types, so MsgConvertCoin is encoded here by hand:
+//   message MsgConvertCoin { cosmos.base.v1beta1.Coin coin = 1; string receiver = 2; string sender = 3; }
+export const CONVERT_COIN_TYPE_URL = "/cosmos.evm.erc20.v1.MsgConvertCoin";
+interface ConvertCoin { coin: { denom: string; amount: string }; receiver: string; sender: string }
+const MsgConvertCoinType = {
+  encode(m: ConvertCoin, w: BinaryWriter = BinaryWriter.create()) {
+    Coin.encode(Coin.fromPartial(m.coin), w.uint32(10).fork()).ldelim();
+    if (m.receiver) w.uint32(18).string(m.receiver);
+    if (m.sender) w.uint32(26).string(m.sender);
+    return w;
+  },
+  decode(): ConvertCoin { throw new Error("MsgConvertCoin decode not supported"); },
+  fromPartial: (m: ConvertCoin) => m,
+};
+const registry = qorechainRegistry();
+registry.register(CONVERT_COIN_TYPE_URL, MsgConvertCoinType as any);
+
+/** Bank coin `erc20:<EIP-55 addr>` (held by `sender`, a qor1 address) -> ERC-20 balance of `receiver` (0x). */
+export function convertCoinMsg(sender: string, receiver: string, denom: string, amount: bigint): EncodeObject {
+  return { typeUrl: CONVERT_COIN_TYPE_URL, value: { coin: { denom, amount: amount.toString() }, receiver, sender } };
+}
+
+export async function bankBalance(address: string, denom: string): Promise<bigint> {
+  const r = await restGet<{ balance?: { amount: string } }>(`/cosmos/bank/v1beta1/balances/${address}/by_denom?denom=${encodeURIComponent(denom)}`);
+  return BigInt(r.body?.balance?.amount ?? "0");
+}
+
 // ---- sign / simulate / broadcast ---------------------------------------------------------------
 
 export interface SignedTx { txBytes: Uint8Array; accountNumber: bigint; sequence: bigint; mode: "hybrid" | "classical"; signBytesVersion?: string }
@@ -124,7 +154,7 @@ export async function signTx(
   opts: { fee?: ReturnType<typeof nativeFee>; memo?: string; seq?: AccountSeq } = {},
 ): Promise<SignedTx> {
   const seq = opts.seq ?? (await accountSeq(acc.cosmos));
-  const signer = new EthNativeSigner(acc, { signMode: mode, rest: REST, fetch: restFetch });
+  const signer = new EthNativeSigner(acc, { signMode: mode, rest: REST, fetch: restFetch, registry });
   const signBytesVersion = mode === "hybrid" ? await signer.resolveSignBytesVersion(COSMOS_CHAIN_ID) : undefined;
   const { txRawBytes } = signer.sign({
     chainId: COSMOS_CHAIN_ID,
