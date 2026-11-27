@@ -22,6 +22,7 @@
     "gov": "tsx scripts/gov.ts",
     "attack": "tsx scripts/attack.ts",
     "fund-feth": "tsx scripts/fund-feth.ts",
+    "positions": "tsx scripts/positions.ts",
     "status": "tsx scripts/status.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

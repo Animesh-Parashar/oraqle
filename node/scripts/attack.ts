@@ -150,7 +150,8 @@ async function main() {
     await tx("B3", "ETH = $1 with random 4627-byte signatures", [0, 1, 2, 3, 4].map((i) => ({ reporterIndex: i, price, observedAt, signature: bytesToHex(randomBytes(4627)) })));
 
     // B4: replay real signatures from the last finalized round.
-    const ev = (await publicClient.getContractEvents({ address: oracle, abi: ORAQLE_ABI, eventName: "RoundFinalized", fromBlock: ((bn) => (bn > 50_000n ? bn - 50_000n : 0n))(await publicClient.getBlockNumber()) }).catch(() => [])) as { transactionHash: Hex; args: { feedId?: Hex; roundId?: bigint } }[];
+    const ev = (await publicClient.getContractEvents({ address: oracle, abi: ORAQLE_ABI, eventName: "RoundFinalized", fromBlock: ((bn) => (bn > 9_999n ? bn - 9_999n : 0n))(await publicClient.getBlockNumber()) }) // eth_getLogs range cap is 10k blocks
+      .catch((e) => { console.log(`      (RoundFinalized lookup failed: ${String(e).split("\n")[0]})`); return []; })) as { transactionHash: Hex; args: { feedId?: Hex; roundId?: bigint } }[];
     const last = ev.at(-1);
     if (!last) {
       record({ id: "B4", twin: "oraqle", title: "replay real reporter signatures", action: "OraqleAggregator.transmit", expected: "revert", result: "skipped", reason: "no finalized round to replay yet" });
@@ -176,6 +177,12 @@ async function main() {
   const dir = dp ? dirname(dp) : resolve(REPO_DIR, "deployments");
   mkdirSync(dir, { recursive: true });
   const file = resolve(dir, SIM ? "attack-log.simulated.json" : "attack-log.json");
+  // A partial rerun (--skip-classic / --skip-oraqle) keeps the skipped twin's entries from the previous log.
+  if ((flag("skip-classic") || flag("skip-oraqle")) && existsSync(file)) {
+    const prev = (JSON.parse(readFileSync(file, "utf8")).entries ?? []) as typeof log;
+    if (flag("skip-classic")) log.unshift(...prev.filter((e) => e.twin === "classic"));
+    if (flag("skip-oraqle")) log.push(...prev.filter((e) => e.twin === "oraqle"));
+  }
   writeFileSync(file, JSON.stringify({ chainId, generatedAt: new Date().toISOString(), mode: SIM ? "simulate" : "live", attacker: attacker.evm.address, oracle, classic, entries: log }, null, 2) + "\n");
   console.log(`\nwrote ${file}  (${log.filter((e) => e.asExpected).length}/${log.length} as expected)`);
 }
