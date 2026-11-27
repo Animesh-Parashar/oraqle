@@ -42,7 +42,7 @@ export function normalizeAttackLog(j: unknown): AttackLog | null {
       success = !err && !/revert|reject|fail|error|denied|blocked/.test(r) && (/success|accept|ok|drain|mined|finali|liquidat|mint/.test(r) || r === "");
     }
     return {
-      id: Number(pick(o, "id", "step") ?? i + 1),
+      id: ((n) => (Number.isFinite(n) ? n : i + 1))(Number(pick(o, "step", "id") ?? i + 1)),
       target: tgt.includes("classic") || tgt.includes("ecdsa") ? "classic" : "oraqle",
       title: str(pick(o, "title", "attempt", "action", "name", "attack", "description", "kind")) ?? `Attempt ${i + 1}`,
       detail: str(pick(o, "detail", "details", "note", "notes", "explanation")),

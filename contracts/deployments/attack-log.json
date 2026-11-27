@@ -1,0 +1,166 @@
+{
+  "chainId": 9800,
+  "generatedAt": "2026-11-22T17:24:23.163Z",
+  "mode": "live",
+  "attacker": "0xd42349C4ff9011aE8bf2e65f99D50c61016f2b0B",
+  "oracle": "0xd8a2301ecb78fF4A70292bE612A853B94cd64714",
+  "classic": "0xE677Ebd8408D0Be347A7fd1bbea2dc1DC7a62685",
+  "entries": [
+    {
+      "id": "A1",
+      "twin": "classic",
+      "title": "forge ETH/USD = $10,000,000 with 5 leaked ECDSA keys",
+      "action": "ClassicAggregator.transmit",
+      "expected": "success",
+      "result": "success",
+      "txHash": "0x2170919318484f8051ac308bbb39a883d63f44dc58f2f7517712aea18ead7326",
+      "explorer": "https://explore.qore.network/tx/0x2170919318484f8051ac308bbb39a883d63f44dc58f2f7517712aea18ead7326",
+      "gasUsed": "150185",
+      "detail": {
+        "roundId": "3",
+        "price": "10000000"
+      },
+      "at": "2026-11-22T17:22:02.252Z",
+      "asExpected": true
+    },
+    {
+      "id": "A2",
+      "twin": "classic",
+      "title": "deposit 0.01 fETH, mint 66666.66666666666 qUSD-classic",
+      "action": "QVault.mint",
+      "expected": "success",
+      "result": "success",
+      "txHash": "0xb8352e461e5101451de21d25c694b64fadcd963437a0764b7b0f767b8ccd7990",
+      "explorer": "https://explore.qore.network/tx/0xb8352e461e5101451de21d25c694b64fadcd963437a0764b7b0f767b8ccd7990",
+      "gasUsed": "98069",
+      "detail": {
+        "minted": "66666666666666666666666"
+      },
+      "at": "2026-11-22T17:22:14.767Z",
+      "asExpected": true
+    },
+    {
+      "id": "A3",
+      "twin": "classic",
+      "title": "forge ETH/USD = $1",
+      "action": "ClassicAggregator.transmit",
+      "expected": "success",
+      "result": "success",
+      "txHash": "0xe720ece75e24b6a09927f7b5ba07162dc05f72ad9cf9fd6a68723a93591e2a28",
+      "explorer": "https://explore.qore.network/tx/0xe720ece75e24b6a09927f7b5ba07162dc05f72ad9cf9fd6a68723a93591e2a28",
+      "gasUsed": "150089",
+      "detail": {
+        "roundId": "4",
+        "price": "1"
+      },
+      "at": "2026-11-22T17:22:21.167Z",
+      "asExpected": true
+    },
+    {
+      "id": "A4",
+      "twin": "classic",
+      "title": "liquidate honest Alice at the fake $1 price",
+      "action": "QVault.liquidate",
+      "expected": "success",
+      "result": "success",
+      "txHash": "0x2f31c86f3d8a4bae5e05cec3c062eed072c7528b9dfcc1885560746b9ff90362",
+      "explorer": "https://explore.qore.network/tx/0x2f31c86f3d8a4bae5e05cec3c062eed072c7528b9dfcc1885560746b9ff90362",
+      "gasUsed": "80458",
+      "detail": {
+        "aliceDebt": "57078666666666666666"
+      },
+      "at": "2026-11-22T17:22:25.199Z",
+      "asExpected": true
+    },
+    {
+      "id": "B1",
+      "twin": "oraqle",
+      "title": "ETH = $1 signed with the 5 leaked secp256k1 keys",
+      "action": "OraqleAggregator.transmit",
+      "expected": "revert",
+      "result": "reverted",
+      "reason": "BadSignature(0)",
+      "txHash": "0x9e89965a50e540c55138c4a93cdd5b79e815920a4d94ce5291565de7029223f0",
+      "explorer": "https://explore.qore.network/tx/0x9e89965a50e540c55138c4a93cdd5b79e815920a4d94ce5291565de7029223f0",
+      "gasUsed": "1500000",
+      "at": "2026-11-22T17:23:48.759Z",
+      "asExpected": true
+    },
+    {
+      "id": "B2",
+      "twin": "oraqle",
+      "title": "ETH = $1 with valid-looking ML-DSA-87 sigs from the attacker's key",
+      "action": "OraqleAggregator.transmit",
+      "expected": "revert",
+      "result": "reverted",
+      "reason": "BadSignature(0)",
+      "txHash": "0x435ec75132d4f5919e3af6bd80c1819c5f63a5fcaae88c060b00a8e40ccf68e9",
+      "explorer": "https://explore.qore.network/tx/0x435ec75132d4f5919e3af6bd80c1819c5f63a5fcaae88c060b00a8e40ccf68e9",
+      "gasUsed": "1500000",
+      "at": "2026-11-22T17:23:55.109Z",
+      "asExpected": true
+    },
+    {
+      "id": "B3",
+      "twin": "oraqle",
+      "title": "ETH = $1 with random 4627-byte signatures",
+      "action": "OraqleAggregator.transmit",
+      "expected": "revert",
+      "result": "reverted",
+      "reason": "BadSignature(0)",
+      "txHash": "0x99e0b2d38ae7a19581e584d0ab0c2d1fc53a3592d4c294308ddcc6c0acc5d726",
+      "explorer": "https://explore.qore.network/tx/0x99e0b2d38ae7a19581e584d0ab0c2d1fc53a3592d4c294308ddcc6c0acc5d726",
+      "gasUsed": "1500000",
+      "at": "2026-11-22T17:24:00.635Z",
+      "asExpected": true
+    },
+    {
+      "id": "B4a",
+      "twin": "oraqle",
+      "title": "replay round 2's real signatures as the next round",
+      "action": "OraqleAggregator.transmit",
+      "expected": "revert",
+      "result": "reverted",
+      "reason": "BadSignature(0)",
+      "txHash": "0xdcec280abfa2fcbe5e96ea7e94202688e2d118376f4777140e180f18d225d01d",
+      "explorer": "https://explore.qore.network/tx/0xdcec280abfa2fcbe5e96ea7e94202688e2d118376f4777140e180f18d225d01d",
+      "gasUsed": "1500000",
+      "detail": {
+        "replayedFrom": "0x30893b3f4ca639473ec9239492eacac36faf5b89178e9a39002f2884efa10b67"
+      },
+      "at": "2026-11-22T17:24:11.492Z",
+      "asExpected": true
+    },
+    {
+      "id": "B4b",
+      "twin": "oraqle",
+      "title": "replay round 2's real signatures on the other feed",
+      "action": "OraqleAggregator.transmit",
+      "expected": "revert",
+      "result": "reverted",
+      "reason": "BadSignature(0)",
+      "txHash": "0x6af27748c618c9ad40a34504f94171fcc63ec055c5afe202c8d682a7fefee062",
+      "explorer": "https://explore.qore.network/tx/0x6af27748c618c9ad40a34504f94171fcc63ec055c5afe202c8d682a7fefee062",
+      "gasUsed": "1500000",
+      "detail": {
+        "replayedFrom": "0x30893b3f4ca639473ec9239492eacac36faf5b89178e9a39002f2884efa10b67"
+      },
+      "at": "2026-11-22T17:24:19.272Z",
+      "asExpected": true
+    },
+    {
+      "id": "B5",
+      "twin": "oraqle",
+      "title": "liquidate Alice on the Oraqle vault",
+      "action": "QVault.liquidate",
+      "expected": "revert",
+      "result": "reverted",
+      "reason": "PositionHealthy(30000)",
+      "txHash": "0xa69b89b7d57cd81030bb976f72f8be7aac19c6483e935302cd928b03b719b264",
+      "explorer": "https://explore.qore.network/tx/0xa69b89b7d57cd81030bb976f72f8be7aac19c6483e935302cd928b03b719b264",
+      "gasUsed": "1500000",
+      "at": "2026-11-22T17:24:22.756Z",
+      "asExpected": true
+    }
+  ]
+}

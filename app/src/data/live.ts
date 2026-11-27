@@ -57,8 +57,12 @@ class LogCache {
     const d = D();
     const addresses = [d.oraqle, d.classic, d.vault, d.vaultClassic].filter(nz);
     if (!addresses.length) return;
-    const latest = await client.getBlockNumber();
-    this.latest = latest;
+    // The public RPC is load-balanced: a node a few blocks behind the one that answered
+    // eth_blockNumber rejects ranges past its own head ("invalid block range params"), so scan to
+    // head - 3 and retry.
+    const head = await client.getBlockNumber();
+    this.latest = head;
+    const latest = head > 3n ? head - 3n : head;
     let start: bigint;
     if (this.to === null) {
       start = d.startBlock ?? (latest > LOG_LOOKBACK ? latest - LOG_LOOKBACK : 0n);
@@ -69,7 +73,7 @@ class LogCache {
     for (let b = start; b <= latest; b += LOG_CHUNK + 1n) ranges.push([b, b + LOG_CHUNK > latest ? latest : b + LOG_CHUNK]);
     const logs: Log[] = [];
     for (let i = 0; i < ranges.length; i += 6) {
-      const batch = await Promise.all(ranges.slice(i, i + 6).map(([fromBlock, toBlock]) => client.getLogs({ address: addresses, fromBlock, toBlock })));
+      const batch = await Promise.all(ranges.slice(i, i + 6).map(([fromBlock, toBlock]) => getLogsRetry(addresses, fromBlock, toBlock)));
       logs.push(...batch.flat());
     }
     for (const l of logs) {
@@ -90,6 +94,17 @@ class LogCache {
   }
 }
 export const logs = new LogCache();
+
+async function getLogsRetry(address: Address[], fromBlock: bigint, toBlock: bigint): Promise<Log[]> {
+  for (let attempt = 0; ; attempt++) { // a lagging backend catches up within a few seconds
+    try {
+      return await client.getLogs({ address, fromBlock, toBlock });
+    } catch (e) {
+      if (attempt >= 4) throw e;
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+    }
+  }
+}
 
 const big = (v: unknown) => (typeof v === "bigint" ? v : BigInt((v as number) ?? 0));
 
@@ -174,9 +189,10 @@ async function vaultState(kind: "oraqle" | "classic"): Promise<VaultState | null
   ]);
   const evs = logs.of(v, /.*/);
   const skip = new Set([v, qusd, coll, zeroAddress].map((x) => x.toLowerCase()));
-  const users = new Set<string>();
-  for (const e of evs) for (const val of Object.values(e.args)) if (typeof val === "string" && /^0x[0-9a-fA-F]{40}$/.test(val) && !skip.has(val.toLowerCase())) users.add(val);
-  for (const [a, label] of Object.entries(d.labels)) if (/alice|bob|carol|user|attacker/i.test(label)) users.add(a);
+  const users = new Map<string, string>(); // lowercase -> as seen (events are checksummed, labels lowercase)
+  const addUser = (a: string) => { if (!users.has(a.toLowerCase())) users.set(a.toLowerCase(), a); };
+  for (const e of evs) for (const val of Object.values(e.args)) if (typeof val === "string" && /^0x[0-9a-fA-F]{40}$/.test(val) && !skip.has(val.toLowerCase())) addUser(val);
+  for (const [a, label] of Object.entries(d.labels)) if (/alice|bob|carol|user|attacker/i.test(label)) addUser(a);
   const liquidations: Liquidation[] = evs.filter((e) => /liquidat/i.test(e.eventName)).map((e) => {
     const addrs = Object.values(e.args).filter((x): x is Address => typeof x === "string" && x.startsWith("0x"));
     const nums = Object.values(e.args).filter((x): x is bigint => typeof x === "bigint");
@@ -185,7 +201,7 @@ async function vaultState(kind: "oraqle" | "classic"): Promise<VaultState | null
   const liqSet = new Set(liquidations.map((l) => l.user?.toLowerCase()));
   const positions: Position[] = (
     await Promise.all(
-      [...users].map(async (u): Promise<Position | null> => {
+      [...users.values()].map(async (u): Promise<Position | null> => {
         const p = await read<readonly [bigint, bigint, bigint]>(v, ABIS.QVault, "positionOf", [u]);
         if (!p) return null;
         return { user: u as Address, label: d.labels[u.toLowerCase()], collateral: p[0], debt: p[1], healthBps: p[2], liquidated: liqSet.has(u.toLowerCase()) };

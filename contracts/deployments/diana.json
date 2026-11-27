@@ -79,5 +79,11 @@
     "pqcKeyStatus": "0x0000000000000000000000000000000000000a02",
     "crossVmBridge": "0x0000000000000000000000000000000000000901"
   },
-  "localInsecureMocks": false
+  "localInsecureMocks": false,
+  "demoUsers": {
+    "alice": "0xe9ce8A69CfF2337aF9b43A090e7659eD2eB0360f",
+    "bob": "0x4D27F0371Dd16Af3D91b2f03741ed48D66f89Cde",
+    "attacker": "0xd42349C4ff9011aE8bf2e65f99D50c61016f2b0B",
+    "transmitter": "0xF91ebE5e4559744657D96F7b25864481732E9E27"
+  }
 }
