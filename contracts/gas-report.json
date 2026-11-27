@@ -1,0 +1,32 @@
+[
+  {
+    "tx": "transmit 3 obs",
+    "calldataBytes": 14628,
+    "hardhatGasUsed": 582150,
+    "execGasWithRealPrecompiles": 360106,
+    "eip7623Floor": 582150,
+    "estimatedOnChainGas": 605566
+  },
+  {
+    "tx": "transmit 4 obs",
+    "calldataBytes": 19460,
+    "hardhatGasUsed": 769730,
+    "execGasWithRealPrecompiles": 436541,
+    "eip7623Floor": 769730,
+    "estimatedOnChainGas": 769730
+  },
+  {
+    "tx": "transmit 5 obs",
+    "calldataBytes": 24292,
+    "hardhatGasUsed": 955900,
+    "execGasWithRealPrecompiles": 527175,
+    "eip7623Floor": 955900,
+    "estimatedOnChainGas": 955900
+  },
+  {
+    "tx": "executeGovernance 2 sigs",
+    "calldataBytes": 9764,
+    "hardhatGasUsed": 394790,
+    "eip7623Floor": 394790
+  }
+]
