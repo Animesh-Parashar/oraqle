@@ -1,0 +1,83 @@
+{
+  "network": "diana",
+  "chainId": 9800,
+  "deployer": "0x2afdEB61fAD0A13f3aBa2724477D6f371726a9C4",
+  "deployedAt": "2026-11-22T17:01:02.022Z",
+  "contracts": {
+    "oraqleAggregator": {
+      "address": "0xd8a2301ecb78fF4A70292bE612A853B94cd64714",
+      "txHash": "0xdd40bb0ed53da1382ed7875ea478569260ec8e8a504f62e06115ef17763d5399",
+      "block": 10565150
+    },
+    "classicAggregator": {
+      "address": "0xE677Ebd8408D0Be347A7fd1bbea2dc1DC7a62685",
+      "txHash": "0xe4f2ab90f6b16fe77dd8f7045bc0608152f0f9937722c58426c3ecdcb32a8821",
+      "block": 10565153
+    },
+    "vault": {
+      "address": "0xD6A37fD0C54f8d16F12cF93728F5971504a70ffd",
+      "txHash": "0x573d51057133aef40329cb9602e8e345653ffd76e2aaeea77caedb0d44c964d7",
+      "block": 10565156
+    },
+    "classicVault": {
+      "address": "0x590361028087C8430b70f299DCE0cd3d7059FAeB",
+      "txHash": "0xb8a6fde4b6de7895ae16123706a2b80ac27ea15fb883da588dc3d27ebb9fac03",
+      "block": 10565159
+    },
+    "nativeMirror": {
+      "address": "0xBBCf005F470E110587a564E4E99D83A54C37D777",
+      "txHash": "0xa0f921daa08bdaf5c3ffc6bd70a573c13fc610cd6269c2c07947d044d0cbfbfa",
+      "block": 10565162
+    },
+    "qusd": {
+      "address": "0x0e519510c9080b43924f50676384FcD58E993F31",
+      "deployedBy": "vault"
+    },
+    "classicQusd": {
+      "address": "0x0E2223Db9AF3E9C112e46A3109a2912945D1323A",
+      "deployedBy": "classicVault"
+    },
+    "collateral": {
+      "address": "0x02292293c13880a26242690eb70a0e42B8E91c28",
+      "symbol": "fETH",
+      "decimals": 18
+    }
+  },
+  "feeds": {
+    "ETH/USD": "0x0b43555ace6b39aae1b894097d0a9fc17f504c62fea598fa206cc6f5088e6e45",
+    "BTC/USD": "0xee62665949c883f9e0f6f002eac32e00bd59dfe6c34e92a91c37d6a8322d6489"
+  },
+  "feedConfig": {
+    "enabled": true,
+    "maxObservationAge": 300,
+    "heartbeat": 600,
+    "maxJumpBps": 1000
+  },
+  "params": {
+    "threshold": 3,
+    "superThreshold": 4,
+    "councilThreshold": 2,
+    "maxStale": 3600,
+    "collateralDecimals": 18,
+    "priceDecimals": 8,
+    "receipts": "qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8"
+  },
+  "reporters": [
+    "0xF8145Fff2eAC74376e8DeA83Cd072b50486661fe",
+    "0xA0f2E1F3861DA4b377ACb3F918eA8f86DdD1190C",
+    "0xfe7a0ccd8eC2B10bb212180cBdEcd7904a2d3a1F",
+    "0x27B3cC2A1E66a3fa69CA6C2BdCd8305dBC613d65",
+    "0xCbed5beB2eF864A0159b8136988c1A9fcaB82ABa"
+  ],
+  "council": [
+    "0x0580b11EFECe970fE4F49c8f6EE40e30EE0ed50F",
+    "0x0278454A271ef505851b621DF3264331ba4b45E2",
+    "0x9Eb6845913Efc7A15b3eaaa6c97c7bFFED460e4a"
+  ],
+  "precompiles": {
+    "pqcVerify": "0x0000000000000000000000000000000000000a01",
+    "pqcKeyStatus": "0x0000000000000000000000000000000000000a02",
+    "crossVmBridge": "0x0000000000000000000000000000000000000901"
+  },
+  "localInsecureMocks": false
+}
