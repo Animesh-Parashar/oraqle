@@ -58,7 +58,9 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Threat model](docs/THREAT_
 - **Hybrid ML-DSA-87 + secp256k1 native transactions:** setup, funding, key registration, windows and the fETH conversion.
 - **EVM windows, including scoped ones:** the transmitter can only call the two oracle contracts.
 - **Testnet fETH:** vault collateral, moved from a bank coin to an ERC-20 with `MsgConvertCoin`.
-- **CrossVM bridge (0x…0901):** `OraqleNativeMirror` writes rounds into the allowlisted `qday-receipts` CosmWasm contract.
+- **CrossVM bridge (0x…0901):** `OraqleNativeMirror` writes rounds into the allowlisted `qday-receipts` CosmWasm
+  contract in the same transaction. Live examples: ETH/USD round 2 ([tx](https://explore.qore.network/tx/0xaa4e74a1869e8d47bed838acd7c1f97ca78e708e0b521dc7126fc091b2caf39b)),
+  where the Native contract replied with record 6, and BTC/USD round 2 ([tx](https://explore.qore.network/tx/0x4d30c366552ad1078ab4d787ed0569340ddf43999ddce231c4ac988a2e6553c7)), record 7.
 
 ## Deployment (qorechain-diana, chain 9800)
 

@@ -120,6 +120,7 @@ the council. Anyone can submit the transaction, because the signatures carry the
 | `npm run gov` | PQ council governance. |
 | `npm run fund-feth` / `npm run positions` | Converts faucet fETH into ERC-20 for the demo users and opens their vault positions. |
 | `npm run attack` | The Q-Day drill, which writes `contracts/deployments/attack-log.json`. |
+| `npm run mirror` | Mirrors the latest round of each feed to the Native lane through `OraqleNativeMirror`. |
 | `npm run status` | Balances, PQC keys, windows and latest rounds. |
 
 See [node/README.md](../node/README.md).

@@ -105,6 +105,17 @@ Writes `attack-log.json` next to the deployments JSON (timeline for the dashboar
 read from `docs/LEAKED_KEYS.md` (falls back to deriving them from the demo mnemonic). The attacker needs fETH
 dust (`--collateral 0.01`) for the mint step and Alice needs an open classic-vault position for the liquidation.
 
+## CrossVM mirror
+
+```bash
+npm run mirror                   # latest ETH/USD and BTC/USD rounds -> qday-receipts (CosmWasm), one tx each
+npm run mirror -- --feeds ETH/USD --dry-run
+```
+
+`OraqleNativeMirror.mirror(feedId)` is permissionless and mirrors each round at most once. The caller needs an
+EVM window that admits the mirror and the CrossVM bridge (0x…0901); the script opens one. The Native
+contract's reply (its stored record) is printed from the `Mirrored` event.
+
 ## Classic twin and ecrecover (QoreChain v3.2.8)
 
 From v3.2.8, `ecrecover` of a signature made by an account **that holds a usable PQ key** succeeds only
