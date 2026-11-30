@@ -72,7 +72,7 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Threat model](docs/THREAT_
 | QVault (classic) / qUSD-classic | `0x590361028087C8430b70f299DCE0cd3d7059FAeB` / `0x0E2223Db9AF3E9C112e46A3109a2912945D1323A` |
 | OraqleNativeMirror | `0xBBCf005F470E110587a564E4E99D83A54C37D777` |
 
-Feeds: ETH/USD and BTC/USD, 8 decimals. Reporters: 5, threshold 3, super-threshold 4. Council: 3, threshold 2.
+Feeds: ETH/USD and BTC/USD, 8 decimals. A scheduled GitHub Actions job ([`keeper.yml`](.github/workflows/keeper.yml)) runs the five reporters and posts a fresh round every two hours. Reporters: 5, threshold 3, super-threshold 4. Council: 3, threshold 2.
 
 | Account | qor1 | 0x |
 |---|---|---|

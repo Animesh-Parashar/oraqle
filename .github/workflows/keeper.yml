@@ -1,0 +1,48 @@
+name: Oracle keeper
+
+# Keeps the Oraqle feeds on qorechain-diana fresh: every 2 hours it starts the five ML-DSA-87
+# reporters, collects their signed observations and transmits one round per feed. The classic
+# twin is left alone, so it keeps showing the aftermath of the Q-Day drill.
+#
+# Needs the repository secret ORAQLE_MNEMONIC (the testnet demo mnemonic; every role is an HD index of it).
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oracle-keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: node
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: node/package-lock.json
+      - run: npm ci
+      - name: Transmit one round per feed
+        env:
+          ORAQLE_MNEMONIC: ${{ secrets.ORAQLE_MNEMONIC }}
+        run: |
+          test -n "$ORAQLE_MNEMONIC" || { echo "::error::repository secret ORAQLE_MNEMONIC is not set"; exit 1; }
+          npx tsx src/cli.ts up --no-transmitter --no-classic > reporters.log 2>&1 &
+          for port in 7000 7010 7020 7030 7040; do
+            for i in $(seq 1 90); do curl -sf "localhost:$port/health" > /dev/null && break; sleep 1; done
+          done
+          npx tsx src/cli.ts transmitter --force --no-classic 2>&1 | tee transmit.log
+          ok=$(grep -c "Oraqle.transmit: OK" transmit.log || true)
+          echo "rounds transmitted: $ok"
+          test "$ok" -ge 1 || { echo "::error::no round transmitted"; tail -50 reporters.log; exit 1; }
