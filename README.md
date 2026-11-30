@@ -123,6 +123,8 @@ docs/        Architecture, threat model, the leaked-key assumption
 - The EVM window recipe from QoreChain's [Build Before Q-Day workshop 2](https://github.com/qorechain/build-before-qday/blob/main/workshop-2/01-qday-vault/scripts/window.ts) (Apache-2.0)
 - Hardhat, viem, Vite and React
 
+How AI was used to build Oraqle: [AI_USAGE.md](AI_USAGE.md).
+
 ## Licence
 
 [Apache-2.0](LICENSE)
