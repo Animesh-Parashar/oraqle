@@ -2,6 +2,8 @@
 
 **Price feeds a quantum computer can't forge.**
 
+[Demo video](https://www.youtube.com/watch?v=Ic7GZFW5uZA) · [Live dashboard](https://animesh-parashar.github.io/oraqle/)
+
 Oracles are the weakest link in DeFi. Today's oracles are secured by ECDSA keys, and on Q-Day a quantum
 computer recovers those keys from public data. Whoever holds them can sign any price, and every lending
 market, stablecoin and perp that reads that price follows it.
