@@ -62,7 +62,7 @@ export default function App({ canGoLive }: { canGoLive: boolean }) {
         </nav>
         <div className="top-right">
           {demo ? (
-            <a className="mode mode-demo" href={canGoLive ? modeHref(false) : undefined} title={canGoLive ? "Switch to live chain data" : "Contracts not deployed yet — showing demo data"}>
+            <a className="mode mode-demo" href={canGoLive ? modeHref(false) : undefined} title={canGoLive ? "Switch to live chain data" : "Contracts not deployed yet, showing demo data"}>
               <span className="mode-dot" /> DEMO DATA
             </a>
           ) : (
@@ -91,7 +91,7 @@ export default function App({ canGoLive }: { canGoLive: boolean }) {
 
       <footer className="footer">
         <div>
-          <strong>Oraqle</strong> — price feeds a quantum computer can't forge. Built for QoreChain “Build Before Q-Day”. Apache-2.0.
+          <strong>Oraqle</strong>: price feeds a quantum computer can't forge. Built for QoreChain “Build Before Q-Day”. Apache-2.0.
         </div>
         <div className="mono muted footer-meta">
           {demo ? "source: in-browser demo data (real ML-DSA-87 crypto, simulated chain)" : `source: ${RPC_URL} · chain 9800 · deployments: ${DEPLOYMENTS.source} · ABI: ${abiSource.OraqleAggregator}`}

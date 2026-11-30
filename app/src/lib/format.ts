@@ -2,13 +2,13 @@ import { formatUnits } from "viem";
 import { PRICE_DECIMALS } from "../config";
 
 export function fmtPrice(p: bigint | null | undefined, dp?: number): string {
-  if (p === null || p === undefined) return "—";
+  if (p === null || p === undefined) return "-";
   const n = Number(formatUnits(p, PRICE_DECIMALS));
   const d = dp ?? (Math.abs(n) >= 1000 ? 2 : Math.abs(n) >= 1 ? 2 : 6);
   return "$" + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 export function fmtUsd(n: number | null | undefined, compact = false): string {
-  if (n === null || n === undefined || !isFinite(n)) return "—";
+  if (n === null || n === undefined || !isFinite(n)) return "-";
   if (compact && Math.abs(n) >= 1e6) return "$" + (n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "M";
   return "$" + n.toLocaleString("en-US", { maximumFractionDigits: n !== 0 && Math.abs(n) < 10 ? 2 : 0 });
 }

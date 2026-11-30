@@ -69,8 +69,8 @@ export function Hash({ value, n = 6, href, copy = true, full }: { value: string;
 }
 
 export function TxLink({ hash, demo }: { hash?: string; demo?: boolean }) {
-  if (!hash) return <span className="muted">—</span>;
-  if (demo) return <span className="hash" title="Demo data — not on chain"><span>{short(hash, 5)}</span><span className="tag">demo</span></span>;
+  if (!hash) return <span className="muted">-</span>;
+  if (demo) return <span className="hash" title="Demo data, not on chain"><span>{short(hash, 5)}</span><span className="tag">demo</span></span>;
   return <Hash value={hash} n={5} href={txUrl(hash)} />;
 }
 

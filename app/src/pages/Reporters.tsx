@@ -31,7 +31,7 @@ function MemberCard({ m, role, maxObs }: { m: Member; role: "R" | "C"; maxObs: n
       </div>
       <KeyChips m={m} />
       <div className="member-facts">
-        <div><span className="lbl">Key fingerprint</span><span className="mono fp">{m.fingerprint ? `${m.fingerprint.slice(0, 18)}…` : "—"}</span></div>
+        <div><span className="lbl">Key fingerprint</span><span className="mono fp">{m.fingerprint ? `${m.fingerprint.slice(0, 18)}…` : "-"}</span></div>
         {role === "R" && (
           <>
             <div><span className="lbl">Observations accepted</span><span className="mono">{m.observations.toLocaleString()}</span></div>
@@ -60,14 +60,14 @@ export default function Reporters() {
         <div>
           <div className="kicker">Identity comes from the chain, not from us</div>
           <h1>Reporters & Council</h1>
-          <p className="lede">Each member's ML-DSA-87 public key is read live from QoreChain's native PQ key registry via <code>pqcKeyStatus</code> (<span className="mono">{short(PQC_KEY_STATUS, 4)}</span>). The aggregator stores <b>no keys of its own</b> — rotate a key on chain and Oraqle follows.</p>
+          <p className="lede">Each member's ML-DSA-87 public key is read live from QoreChain's native PQ key registry via <code>pqcKeyStatus</code> (<span className="mono">{short(PQC_KEY_STATUS, 4)}</span>). The aggregator stores <b>no keys of its own</b>. Rotate a key on chain and Oraqle follows.</p>
         </div>
       </div>
       <div className="stats-row">
-        <Stat label="Reporters" value={<span className="mono">{m?.reportersCount ?? "—"}</span>} sub={`${verified} with proven ML-DSA-87 keys`} tone="ok" />
-        <Stat label="Quorum" value={<span className="mono">{m?.threshold ?? "—"} of {m?.reportersCount ?? "—"}</span>} sub="min observations / round" />
-        <Stat label="Supermajority" value={<span className="mono">{m?.superThreshold ?? "—"}</span>} sub="required for big price jumps" />
-        <Stat label="Council" value={<span className="mono">{m?.councilThreshold ?? "—"} of {m?.councilSize || "—"}</span>} sub="ML-DSA-87 multisig · no owner" tone="violet" />
+        <Stat label="Reporters" value={<span className="mono">{m?.reportersCount ?? "-"}</span>} sub={`${verified} with proven ML-DSA-87 keys`} tone="ok" />
+        <Stat label="Quorum" value={<span className="mono">{m?.threshold ?? "-"} of {m?.reportersCount ?? "-"}</span>} sub="min observations / round" />
+        <Stat label="Supermajority" value={<span className="mono">{m?.superThreshold ?? "-"}</span>} sub="required for big price jumps" />
+        <Stat label="Council" value={<span className="mono">{m?.councilThreshold ?? "-"} of {m?.councilSize || "-"}</span>} sub="ML-DSA-87 multisig · no owner" tone="violet" />
       </div>
       {members.error && <ErrorBox error={members.error} />}
       {!members.data && members.loading && <Loading what="Reading pqcKeyStatus for each member" />}
@@ -80,7 +80,7 @@ export default function Reporters() {
         {members.data && !council.length ? <Empty>No council found.</Empty> : (
           <div className="member-grid">{council.map((c) => <MemberCard key={c.address} m={c} role="C" maxObs={1} />)}</div>
         )}
-        <p className="fine">Governance message: <code>"ORAQLE:gov:v1" ‖ chainid ‖ aggregator ‖ govNonce ‖ keccak(actionType, params)</code> — each council signature is checked by <code>pqcVerify</code>; the nonce ({m?.govNonce?.toString() ?? "—"}) kills replays.</p>
+        <p className="fine">Governance message: <code>"ORAQLE:gov:v1" ‖ chainid ‖ aggregator ‖ govNonce ‖ keccak(actionType, params)</code>. Each council signature is checked by <code>pqcVerify</code>; the nonce ({m?.govNonce?.toString() ?? "-"}) kills replays.</p>
       </Panel>
     </div>
   );

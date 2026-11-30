@@ -55,7 +55,7 @@ function TwinCol({ side, flash }: { side: TwinSide; flash: boolean }) {
         <Empty>Vault not deployed.</Empty>
       )}
       <div className={`twin-verdict ${n && !n.solvent ? "v-bad" : forged ? "v-bad" : "v-ok"}`}>
-        {n && !n.solvent ? <>{I.cross} DRAINED — vault insolvent</> : forged ? <>{I.cross} ORACLE COMPROMISED</> : <>{I.shield} SOLVENT — every price ML-DSA-verified</>}
+        {n && !n.solvent ? <>{I.cross} DRAINED: vault insolvent</> : forged ? <>{I.cross} ORACLE COMPROMISED</> : <>{I.shield} SOLVENT: every price ML-DSA-verified</>}
       </div>
     </section>
   );
@@ -112,7 +112,7 @@ export default function QDay() {
         <div>
           <div className="kicker">The Q-Day drill</div>
           <h1>Q-Day Lab</h1>
-          <p className="lede">Two identical oracles and two identical vaults, fed the same live prices by the <b>same five reporters</b>. The only difference is the signature scheme. On Q-Day the reporters' secp256k1 keys are recovered — we simulate it by publishing them. Then we attack both.</p>
+          <p className="lede">Two identical oracles and two identical vaults, fed the same live prices by the <b>same five reporters</b>. The only difference is the signature scheme. On Q-Day the reporters' secp256k1 keys are recovered. We simulate that by publishing them, then attack both.</p>
         </div>
         <div className="replay">
           <button className="btn btn-primary" onClick={() => { setStep(0); setPlaying(true); }} disabled={!total}>{I.bolt} {playing ? "Replaying…" : "Replay Q-Day drill"}</button>
@@ -150,7 +150,7 @@ export default function QDay() {
         </header>
         {!log.data && !log.loading && (
           <Empty>
-            No attack log published yet. Run <code>npm run attack</code> in <code>node/</code> (writes <code>deployments/attack-log.json</code>), then <code>npm run sync</code> here — or <a href="?demo=1#/qday">view the demo drill</a>.
+            No attack log published yet. Run <code>npm run attack</code> in <code>node/</code> (writes <code>deployments/attack-log.json</code>), then <code>npm run sync</code> here, or <a href="?demo=1#/qday">view the demo drill</a>.
           </Empty>
         )}
         {log.data && (
@@ -167,7 +167,7 @@ export default function QDay() {
         <div className="why-grid">
           <div><b>Forgery needs the ML-DSA secret key.</b><p>Leaked secp256k1 keys sign nothing Oraqle accepts. Random 4,627-byte blobs fail lattice verification.</p></div>
           <div><b>Replays are domain-separated.</b><p>Every signed message binds <span className="mono">chainid ‖ aggregator ‖ feedId ‖ roundId ‖ price ‖ observedAt</span>.</p></div>
-          <div><b>Keys live in the chain's registry.</b><p>Reporter pubkeys come from <span className="mono">pqcKeyStatus</span> with proof of possession — no admin can swap them in.</p></div>
+          <div><b>Keys live in the chain's registry.</b><p>Reporter pubkeys come from <span className="mono">pqcKeyStatus</span> with proof of possession, so no admin can swap them in.</p></div>
           <div><b>No classical owner.</b><p>Governance is a 2-of-3 ML-DSA-87 council; there is no ECDSA admin key to steal on Q-Day. Contract <span className="mono">{short(twin.data?.oraqle.address ?? "0x", 4)}</span>.</p></div>
         </div>
       </section>

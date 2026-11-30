@@ -23,8 +23,8 @@ export default function Home() {
           </h1>
           <ol className="hero-lines">
             <li><span className="ln">01</span><span><b>Oracles are where DeFi gets drained.</b> Forge the price, and every vault that trusts it pays out.</span></li>
-            <li><span className="ln">02</span><span><b>Every major oracle signs with classical ECDSA / EdDSA</b> — keys a quantum computer recovers from public signatures on Q-Day.</span></li>
-            <li><span className="ln">03</span><span><b>Oraqle reports are ML-DSA-87</b>, k-of-n verified on chain by QoreChain's <code>pqcVerify</code> precompile against keys from the chain's own PQ key registry — governed by a PQ council with <b>no classical owner</b>.</span></li>
+            <li><span className="ln">02</span><span><b>Every major oracle signs with classical ECDSA / EdDSA</b>, and a quantum computer recovers those keys from public signatures on Q-Day.</span></li>
+            <li><span className="ln">03</span><span><b>Oraqle reports are ML-DSA-87</b>, k-of-n verified on chain by QoreChain's <code>pqcVerify</code> precompile against keys from the chain's own PQ key registry and governed by a PQ council with <b>no classical owner</b>.</span></li>
           </ol>
           <div className="cta">
             <Link className="btn btn-primary" to="/qday">{I.bolt} Run the Q-Day drill</Link>
@@ -68,7 +68,7 @@ export default function Home() {
           </li>
           <li>
             <span className="flow-n">3</span>
-            <div><b>Key from the chain</b><p>For each reporter the contract reads <code>pqcKeyStatus</code> <span className="mono dim">{short(PQC_KEY_STATUS, 4)}</span> — registered, algorithm 1, possession proven, 2,592 B.</p></div>
+            <div><b>Key from the chain</b><p>For each reporter the contract reads <code>pqcKeyStatus</code> <span className="mono dim">{short(PQC_KEY_STATUS, 4)}</span>: registered, algorithm 1, possession proven, 2,592 B.</p></div>
           </li>
           <li>
             <span className="flow-n">4</span>
@@ -89,7 +89,7 @@ export default function Home() {
             <ByteBar label={<>Public key · <b>ML-DSA-87</b></>} bytes={ML_DSA_87.pubkeyBytes} max={ML_DSA_87.sigBytes} tone="ok" note="stored once in QoreChain's PQ key registry" />
             <ByteBar label={<>Public key · ECDSA secp256k1</>} bytes={ECDSA.pubkeyBytes} max={ML_DSA_87.sigBytes} tone="bad" />
           </div>
-          <p className="fine">A 3-of-5 round carries ≈ 14 KB of signatures — affordable only because QoreChain verifies ML-DSA natively in a precompile.</p>
+          <p className="fine">A 3-of-5 round carries ≈ 14 KB of signatures. That is affordable only because QoreChain verifies ML-DSA natively in a precompile.</p>
         </Panel>
         <Panel kicker="Governance" title="No classical owner. Anywhere.">
           <div className="gov">
@@ -97,10 +97,10 @@ export default function Home() {
               <span className="mono">{m?.councilThreshold ?? 2}</span><span className="of">of</span><span className="mono">{m?.councilSize || 3}</span>
             </div>
             <div>
-              <p>Adding a reporter, changing thresholds, pausing — every sensitive action requires a threshold of <b>ML-DSA-87 council signatures</b>, verified by the same precompile, bound to a nonce.</p>
+              <p>Adding a reporter, changing thresholds, pausing: every sensitive action requires a threshold of <b>ML-DSA-87 council signatures</b>, verified by the same precompile, bound to a nonce.</p>
               <div className="chips">
                 <Chip tone="ok" icon={I.shield}>owner(): none</Chip>
-                <Chip tone="violet">gov nonce {m?.govNonce?.toString() ?? "—"}</Chip>
+                <Chip tone="violet">gov nonce {m?.govNonce?.toString() ?? "-"}</Chip>
                 <Chip tone={m?.paused ? "bad" : "ok"}>{m?.paused ? "PAUSED" : "active"}</Chip>
               </div>
             </div>

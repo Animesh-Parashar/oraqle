@@ -25,7 +25,7 @@ export default function Vault() {
         <div>
           <div className="kicker">Consumer demo · CDP stablecoin</div>
           <h1>qUSD Vault</h1>
-          <p className="lede">Deposit fETH, mint qUSD against it. MCR 150 %, liquidation at 120 % with a 10 % bonus, prices older than the staleness window are refused. The vault has <b>no admin</b> — its only trust anchor is the oracle.</p>
+          <p className="lede">Deposit fETH, mint qUSD against it. MCR 150 %, liquidation at 120 % with a 10 % bonus, prices older than the staleness window are refused. The vault has <b>no admin</b>. Its only trust anchor is the oracle.</p>
         </div>
         <div className="seg">
           <button className={kind === "oraqle" ? "on" : ""} onClick={() => setKind("oraqle")}>qUSD · Oraqle</button>
@@ -77,9 +77,9 @@ export default function Vault() {
                     {s.liquidations.map((l, i) => (
                       <tr key={i}>
                         <td><Hash value={l.user} n={4} /></td>
-                        <td className="hide-sm">{l.liquidator ? <Hash value={l.liquidator} n={4} /> : "—"}</td>
-                        <td className="num mono">{l.repay !== undefined ? fmtAmount(l.repay, 18, 2) : "—"}</td>
-                        <td className="num mono">{l.seized !== undefined ? `${fmtAmount(l.seized, s.collateralDecimals, 3)} fETH` : "—"}</td>
+                        <td className="hide-sm">{l.liquidator ? <Hash value={l.liquidator} n={4} /> : "-"}</td>
+                        <td className="num mono">{l.repay !== undefined ? fmtAmount(l.repay, 18, 2) : "-"}</td>
+                        <td className="num mono">{l.seized !== undefined ? `${fmtAmount(l.seized, s.collateralDecimals, 3)} fETH` : "-"}</td>
                         <td><TxLink hash={l.txHash} demo={demo} /></td>
                       </tr>
                     ))}

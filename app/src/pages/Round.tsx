@@ -89,7 +89,7 @@ export default function Round() {
     <div className="page">
       <div className="page-head">
         <div>
-          <div className="kicker">Don't trust — verify</div>
+          <div className="kicker">Don't trust, verify</div>
           <h1>Round Inspector</h1>
           <p className="lede">Fetches the <code>transmit()</code> transaction, decodes each observation, rebuilds the exact signed bytes, pulls each reporter's key from the chain's PQ registry (<code>pqcKeyStatus</code> at <span className="mono">{short(PQC_KEY_STATUS, 4)}</span>) and re-runs ML-DSA-87 verification <b>here, in your browser</b>.</p>
         </div>
@@ -116,7 +116,7 @@ export default function Round() {
           <div className="stats-row">
             <Stat label={`${d.round.feed} · round #${d.round.roundId}`} value={<span className="mono">{fmtPrice(d.round.price)}</span>} sub={<span title={utc(d.round.updatedAt)}>{ago(d.round.updatedAt)} · {utc(d.round.updatedAt)}</span>} />
             <Stat label="Signers" value={<Bitmap bitmap={d.round.signerBitmap || d.observations.reduce((a, o) => a | (1 << o.reporterIndex), 0)} />} sub={`${d.observations.length} ML-DSA-87 observations`} />
-            <Stat label="transmit() calldata" value={<span className="mono">{d.calldataBytes ? fmtBytes(d.calldataBytes) : "—"}</span>} sub={d.gasUsed ? `${Number(d.gasUsed).toLocaleString()} gas` : "gas —"} />
+            <Stat label="transmit() calldata" value={<span className="mono">{d.calldataBytes ? fmtBytes(d.calldataBytes) : "-"}</span>} sub={d.gasUsed ? `${Number(d.gasUsed).toLocaleString()} gas` : "gas -"} />
             <Stat label="Transaction" value={<TxLink hash={d.txHash} demo={demo} />} sub={<span className="mono">{short(d.aggregator, 4)}</span>} />
           </div>
 
@@ -129,7 +129,7 @@ export default function Round() {
                     ? `Re-verifying ${d.observations.length} × ML-DSA-87 in your browser…`
                     : okCount === d.observations.length && d.observations.length
                       ? `${okCount} / ${d.observations.length} signatures VERIFIED in your browser`
-                      : `${okCount} / ${d.observations.length} verified — ${d.observations.length - okCount} FORGED`}
+                      : `${okCount} / ${d.observations.length} verified, ${d.observations.length - okCount} FORGED`}
                 </div>
                 <div className="vb-sub">
                   {done && <>Total {totalMs.current.toFixed(1)} ms with <span className="mono">@qorechain/pqc</span> · same check the chain ran in <span className="mono">pqcVerify {short(PQC_VERIFY, 3)}</span>.</>}
@@ -197,7 +197,7 @@ function ObsCard({ o, v, tamper }: { o: Observation; v?: VState; tamper: Tamper 
         <div className="obs-key">
           <div className="chips">
             <Chip tone={o.key?.registered ? "ok" : "bad"}>{o.key?.registered ? "key registered" : "no key"}</Chip>
-            <Chip tone={o.key?.algorithmId === 1 ? "ok" : "bad"}>alg {o.key?.algorithmId ?? "—"} · ML-DSA-87</Chip>
+            <Chip tone={o.key?.algorithmId === 1 ? "ok" : "bad"}>alg {o.key?.algorithmId ?? "-"} · ML-DSA-87</Chip>
             <Chip tone={o.key?.possessionProven ? "ok" : "bad"}>possession {o.key?.possessionProven ? "proven" : "unproven"}</Chip>
             {match !== null && <Chip tone={match ? "ok" : "bad"}>{match ? "bytes = contract.observationMessage()" : "message ≠ contract"}</Chip>}
           </div>
