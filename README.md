@@ -46,7 +46,10 @@ needs to be switched to testnet.)
 4. Any change to reporters, thresholds or feeds needs ML-DSA-87 signatures from 2 of the 3 council members.
    Nobody else can make one, not even the deployer.
 
-More detail: [Architecture](docs/ARCHITECTURE.md) · [Threat model](docs/THREAT_MODEL.md) ·
+**Check it yourself:** `cd node && npm install && npm run verify-round -- ETH/USD` re-verifies the latest round's
+ML-DSA-87 signatures against the on-chain keys. It needs only the public RPC.
+
+More detail: [Architecture](docs/ARCHITECTURE.md) · [Threat model](docs/THREAT_MODEL.md) · [Decisions](docs/DECISIONS.md) ·
 [Contracts](contracts/README.md) · [Node](node/README.md) · [Dashboard](app/README.md)
 
 ### QoreChain features used
