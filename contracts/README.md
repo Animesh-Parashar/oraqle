@@ -105,6 +105,8 @@ dominates**. The estimate replaces the mock costs with the documented precompile
 | transmit, 5 obs | 24,292 B | 956,260 | 527,175 | 956,260 | **≈ 956k** |
 | executeGovernance, 2 sigs | 9,764 B | 395,450 | n/a | 395,450 | ≈ 400k |
 
+The figures move by a few hundred gas between runs, because zero bytes in the signatures are cheaper calldata. **Measured on diana:** a 5-observation `transmit` used 968,783 gas ([tx](https://explore.qore.network/tx/0x55262197eb40531a57865269e223bf2824b931fc1196b18750d6c04e0a114c14)), within about 1 % of the estimate.
+
 At 150 gwei (0.15 uqor/gas), a 5-observation round costs about 0.14 QOR, far below the 30M per-transaction gas cap.
 Two choices keep execution lean. First, keys are not stored on chain: they are read from the registry. Second, the free-memory
 pointer is rewound after each signature check, so the ~10 KB of scratch memory per observation does not grow quadratically.
