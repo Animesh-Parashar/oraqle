@@ -101,6 +101,19 @@ describe("QCAI stage 1 findings (regression)", () => {
     });
   });
 
+  describe("#4 (stage 2 wording): unbounded loop in council replacement", () => {
+    it("the council is capped at 16, so SET_COUNCIL's loops are bounded", async () => {
+      await installPrecompiles();
+      const reps = Array.from({ length: 5 }, (_, i) => ecWallet("cr-" + i).address);
+      const seventeen = Array.from({ length: 17 }, (_, i) => ecWallet("cc-" + i).address);
+      const sixteen = seventeen.slice(0, 16);
+      const factory = await ethers.getContractFactory("OraqleAggregator");
+      await expect(deployOraqle(reps, seventeen, { councilThreshold: 9 })).to.be.revertedWithCustomError(factory, "InvalidCouncil");
+      const ok = await deployOraqle(reps, sixteen, { councilThreshold: 9 });
+      expect((await ok.getCouncil()).length).to.equal(16);
+    });
+  });
+
   describe("#5 INFO: front-running transmit", () => {
     it("whoever submits first, the round is the same; a second submission of the round reverts", async () => {
       const { agg, reporters, stranger } = await loadFixture(fixture);

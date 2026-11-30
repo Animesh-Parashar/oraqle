@@ -66,7 +66,7 @@ the precompile verifies raw bytes with an empty context, the same way the contra
 ```sh
 npm install
 npm run build          # hardhat compile (+ typechain)
-npm test               # 88 tests
+npm test               # 89 tests
 npm run test:gas       # gas table -> gas-report.json
 npm run export-abi     # abi/<Contract>.json for node/ and app/
 ```

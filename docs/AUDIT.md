@@ -6,7 +6,7 @@ track asks.
 | Stage | Date | Setting | Score | Findings | Report |
 |---|---|---|---|---|---|
 | 1 | 2026-11-27 | Ethereum (EVM/Solidity) | 85/100, risk MEDIUM | 1 high, 2 medium, 1 low, 1 info | [PDF](audit/2026-11-27-stage1-qcai.pdf) |
-| 2 | after working through stage 1 | Ethereum (EVM/Solidity) | | | added with stage 2 |
+| 2 | 2026-11-28 | Ethereum (EVM/Solidity) | 85/100, risk HIGH | 1 high, 2 medium, 1 low, 1 info | [PDF](audit/2026-11-28-stage2-qcai.pdf) |
 
 **What was audited:** [`audit/Oraqle_flat.sol`](audit/Oraqle_flat.sol), every production contract flattened into one file:
 - `AggregatorBase`
@@ -33,6 +33,21 @@ None of the five findings needed a contract change. Each one is answered with a 
 | 4 | LOW | Unbounded loop in reporter removal | **Acknowledged; bounded by design.** The reporter set is capped at `MAX_REPORTERS = 16` (`TooManyReporters`), so the linear search runs at most 16 iterations, and removal is reachable only through council governance. | `Audit.test.ts`: "the reporter set is capped at 16, and removing the last of 16 stays cheap" (a 17th reporter is refused; worst-case removal stays under 1M gas, including two ML-DSA-87 verifications). |
 | 5 | INFO | Potential front-running of `transmit` | **Acknowledged.** Front-running a transmission with the same observations finalizes the same round with the same price; the front-runner only pays the gas. The real residual risk is subset selection by a hostile transmitter, which is documented with its bound and planned fix in [THREAT_MODEL.md](THREAT_MODEL.md#transmitter-subset-selection). | `Audit.test.ts`: "whoever submits first, the round is the same; a second submission of the round reverts". |
 
+## Stage 2
+
+Stage 2 ran on the same source after we worked through stage 1. Stage 1 needed no contract change (every finding
+was answered with a regression test or a design explanation), so the contracts were identical and stage 2 reported
+the same five findings with the same score. The responses above still apply. Two wording differences:
+
+- The risk label moved from MEDIUM to HIGH at the same 85/100 score, with the same findings. We read this as
+  variation in the AI reviewer, not a change in the code.
+- Finding #4 is now worded as an unbounded loop in **council** replacement (`_setCouncil`). The council is capped at
+  `MAX_COUNCIL = 16` (`InvalidCouncil`), so those loops are bounded too. Regression test: `Audit.test.ts`, "the
+  council is capped at 16, so SET_COUNCIL's loops are bounded".
+- Finding #3 now also suggests "fallback mechanisms" for the precompiles. We deliberately have none: a fallback
+  that accepts a signature when `pqcVerify` is unavailable would be exactly the failure the fail-closed design
+  prevents.
+
 ## Where the post-quantum checks happen
 
 | Call | Where | What it protects | Tests |
@@ -46,4 +61,4 @@ message) tuples that pass real ML-DSA-87 verification off chain (see [contracts/
 On qorechain-diana, the same checks ran live: every attack in the Q-Day drill reverted on chain. See the
 [README](../README.md#q-day-drill-on-qorechain-diana).
 
-Run the tests with `cd contracts && npm test` (88 tests).
+Run the tests with `cd contracts && npm test` (89 tests).

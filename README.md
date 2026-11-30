@@ -92,7 +92,7 @@ All addresses, including the reporters and the council, are in
 Requirements: Node 20+.
 
 ```sh
-# contracts: build and run 88 tests (real ML-DSA-87 signatures, mocked precompiles)
+# contracts: build and run 89 tests (real ML-DSA-87 signatures, mocked precompiles)
 cd contracts && npm install && npm test
 
 # dashboard: reads the live deployment on diana
