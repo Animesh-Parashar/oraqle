@@ -49,6 +49,8 @@ needs to be switched to testnet.)
 **Check it yourself:** `cd node && npm install && npm run verify-round -- ETH/USD` re-verifies the latest round's
 ML-DSA-87 signatures against the on-chain keys. It needs only the public RPC.
 
+**Audit:** two-stage QCAI audit; findings and responses in [docs/AUDIT.md](docs/AUDIT.md), reports in [docs/audit/](docs/audit/).
+
 More detail: [Architecture](docs/ARCHITECTURE.md) · [Threat model](docs/THREAT_MODEL.md) · [Decisions](docs/DECISIONS.md) ·
 [Contracts](contracts/README.md) · [Node](node/README.md) · [Dashboard](app/README.md)
 
@@ -90,7 +92,7 @@ All addresses, including the reporters and the council, are in
 Requirements: Node 20+.
 
 ```sh
-# contracts: build and run 82 tests (real ML-DSA-87 signatures, mocked precompiles)
+# contracts: build and run 88 tests (real ML-DSA-87 signatures, mocked precompiles)
 cd contracts && npm install && npm test
 
 # dashboard: reads the live deployment on diana
