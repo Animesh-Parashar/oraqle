@@ -105,6 +105,18 @@ Writes `attack-log.json` next to the deployments JSON (timeline for the dashboar
 read from `docs/LEAKED_KEYS.md` (falls back to deriving them from the demo mnemonic). The attacker needs fETH
 dust (`--collateral 0.01`) for the mint step and Alice needs an open classic-vault position for the liquidation.
 
+## Verify a round yourself
+
+```bash
+npm run verify-round -- ETH/USD 3        # any finalized round; omit the number for the latest
+npm run verify-round -- ETH/USD 3 --tamper
+```
+
+Needs no mnemonic. It finds the round's `transmit()` transaction, decodes the observations, rebuilds each
+137-byte message (and checks it against the contract's `observationMessage` view), reads each reporter's key from
+`pqcKeyStatus` and runs ML-DSA-87 verification locally. It then checks that the median equals the stored price. `--tamper` flips
+one bit of every signature first, and every row must fail. The exit code is 0 only when everything verifies.
+
 ## CrossVM mirror
 
 ```bash

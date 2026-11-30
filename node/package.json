@@ -28,7 +28,8 @@
     "typecheck": "tsc --noEmit",
     "probe": "tsx scripts/probe.ts",
     "test:local": "ORAQLE_HH_RPC=${ORAQLE_HH_RPC:-http://127.0.0.1:8645} vitest run test/contract-crosscheck.test.ts test/e2e-local.test.ts",
-    "mirror": "tsx scripts/mirror.ts"
+    "mirror": "tsx scripts/mirror.ts",
+    "verify-round": "tsx scripts/verify-round.ts"
   },
   "dependencies": {
     "@cosmjs/proto-signing": "^0.39.0",
